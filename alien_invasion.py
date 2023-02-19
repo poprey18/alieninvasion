@@ -11,8 +11,10 @@ class AlienInvasion:
         '''Initialize the game, and create game resources'''
         pygame.init()
         self.setting = Settings()
-        self.screen = pygame.display.set_mode(
-            (self.setting.screen_width, self.setting.screen_height))
+        #Setting Screen Dimensions
+        self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+        self.setting.screen_width = self.screen.get_rect().width
+        self.setting.screen_height = self.screen.get_rect().height
         pygame.display.set_caption("Alien Invasion")
 
         # Set background colour.
@@ -50,6 +52,8 @@ class AlienInvasion:
             self.ship.moving_right = True
         if event.key == pygame.K_LEFT:
             self.ship.moving_left = True
+        elif event.key == pygame.K_q:
+            sys.exit()
 
     def _check_keyup_events(self, event):
         '''responds to keyup events'''
