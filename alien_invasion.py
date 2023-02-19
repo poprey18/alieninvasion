@@ -1,6 +1,6 @@
 import sys
-
 import pygame
+
 from setting import Settings
 from ship import Ship
 
@@ -15,7 +15,7 @@ class AlienInvasion:
             (self.setting.screen_width, self.setting.screen_height))
         pygame.display.set_caption("Alien Invasion")
 
-        #Set background colour.
+        # Set background colour.
         self.bg_colour = (self.setting.bg_colour)
 
         self.ship = Ship(self)
@@ -24,13 +24,14 @@ class AlienInvasion:
         '''Start the main loop for game'''
         while True:
             self._check_events_()
+            self.ship.update()
             self._update_screen()
 
     def _update_screen(self):
-        #Redraw the screen during each pass through the loop
+        # Redraw the screen during each pass through the loop
         self.screen.fill(self.bg_colour)
         self.ship.blitme()
-        #Make the most resently drawn screen visable.
+        # Make the most resently drawn screen visable.
         pygame.display.flip()
 
     def _check_events_(self):
@@ -38,8 +39,26 @@ class AlienInvasion:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
+            elif event.type == pygame.KEYDOWN:
+                self._check_keydown_events(event)
+            elif event.type == pygame.KEYUP:
+                self._check_keyup_events(event)
+
+    def _check_keydown_events(self, event):
+        '''responds to keydown events'''
+        if event.key == pygame.K_RIGHT:
+            self.ship.moving_right = True
+        if event.key == pygame.K_LEFT:
+            self.ship.moving_left = True
+
+    def _check_keyup_events(self, event):
+        '''responds to keyup events'''
+        if event.key == pygame.K_RIGHT:
+            self.ship.moving_right = False
+        if event.key == pygame.K_LEFT:
+            self.ship.moving_left = False
 
 if __name__ == '__main__':
-    #Make a game instance, and run the game
+    # Make a game instance, and run the game
     ai = AlienInvasion()
     ai.run_game()

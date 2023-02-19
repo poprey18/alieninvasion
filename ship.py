@@ -15,6 +15,21 @@ class Ship:
         #Start each new ship at the bottom center of the screen
         self.rect.midbottom = self.screen_rect.midbottom
 
+        # Movement Flag
+        self.moving_right = False
+        self.moving_left = False
+
+        self.settings = ai_game.setting
+        self.x = float(self.rect.x)
+
+    def update(self):
+        if self.moving_right and self.rect.right < self.screen_rect.right:
+            self.x += self.settings.ship_speed
+        if self.moving_left and self.rect.left > 0:
+            self.x -= self.settings.ship_speed
+
+        self.rect.x = self.x
+
     def blitme(self):
         '''Draw the ship at its current location.'''
         self.screen.blit(self.image, self.rect)
