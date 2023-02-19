@@ -2,6 +2,7 @@ import sys
 
 import pygame
 from setting import Settings
+from ship import Ship
 
 class AlienInvasion:
     '''Overall class to manage game assets and behavior'''
@@ -17,6 +18,8 @@ class AlienInvasion:
         #Set background colour.
         self.bg_colour = (self.setting.bg_colour)
 
+        self.ship = Ship(self)
+
     def run_game(self):
         '''Start the main loop for game'''
         while True:
@@ -25,9 +28,9 @@ class AlienInvasion:
                 if event.type == pygame.QUIT:
                     sys.exit()
 
-
             #Redraw the screen during each pass through the loop
             self.screen.fill(self.bg_colour)
+            self.ship.blitme()
             #Make the most resently drawn screen visable.
             pygame.display.flip()
 
