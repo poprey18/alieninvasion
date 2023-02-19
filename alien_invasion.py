@@ -23,16 +23,21 @@ class AlienInvasion:
     def run_game(self):
         '''Start the main loop for game'''
         while True:
-            # Watch for  keyboardand mouse events
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    sys.exit()
+            self._check_events_()
+            self._update_screen()
 
-            #Redraw the screen during each pass through the loop
-            self.screen.fill(self.bg_colour)
-            self.ship.blitme()
-            #Make the most resently drawn screen visable.
-            pygame.display.flip()
+    def _update_screen(self):
+        #Redraw the screen during each pass through the loop
+        self.screen.fill(self.bg_colour)
+        self.ship.blitme()
+        #Make the most resently drawn screen visable.
+        pygame.display.flip()
+
+    def _check_events_(self):
+        # Watch for  keyboard and mouse events
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
 
 if __name__ == '__main__':
     #Make a game instance, and run the game
