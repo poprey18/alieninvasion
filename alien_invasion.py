@@ -3,6 +3,7 @@ import pygame
 
 from setting import Settings
 from ship import Ship
+from bullet import Bullet
 
 class AlienInvasion:
     '''Overall class to manage game assets and behavior'''
@@ -21,12 +22,14 @@ class AlienInvasion:
         self.bg_colour = (self.setting.bg_colour)
 
         self.ship = Ship(self)
+        self.bullets = pygame.sprite.Group()
 
     def run_game(self):
         '''Start the main loop for game'''
         while True:
             self._check_events_()
             self.ship.update()
+            self.bullets.update()
             self._update_screen()
 
     def _update_screen(self):
@@ -34,6 +37,8 @@ class AlienInvasion:
         self.screen.fill(self.bg_colour)
         self.ship.blitme()
         # Make the most resently drawn screen visable.
+        for bullet in self.bullets.sprites():
+            bullet.draw_bullet()
         pygame.display.flip()
 
     def _check_events_(self):
@@ -54,6 +59,8 @@ class AlienInvasion:
             self.ship.moving_left = True
         elif event.key == pygame.K_q:
             sys.exit()
+        elif event.key == pygame.K_SPACE:
+            self._fire_bullet()
 
     def _check_keyup_events(self, event):
         '''responds to keyup events'''
@@ -61,6 +68,11 @@ class AlienInvasion:
             self.ship.moving_right = False
         if event.key == pygame.K_LEFT:
             self.ship.moving_left = False
+
+    def _fire_bullet(self):
+        '''Create a new bullet and add it to the bullet group'''
+        new_bullet = Bullet(self)
+        self.bullets.add(new_bullet)
 
 if __name__ == '__main__':
     # Make a game instance, and run the game
