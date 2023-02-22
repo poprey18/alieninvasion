@@ -17,10 +17,8 @@ class AlienInvasion:
         self.setting.screen_width = self.screen.get_rect().width
         self.setting.screen_height = self.screen.get_rect().height
         pygame.display.set_caption("Alien Invasion")
-
         # Set background colour.
         self.bg_colour = (self.setting.bg_colour)
-
         self.ship = Ship(self)
         self.bullets = pygame.sprite.Group()
 
@@ -29,7 +27,7 @@ class AlienInvasion:
         while True:
             self._check_events_()
             self.ship.update()
-            self.bullets.update()
+            self.update_bullets()
             self._update_screen()
 
     def _update_screen(self):
@@ -71,8 +69,18 @@ class AlienInvasion:
 
     def _fire_bullet(self):
         '''Create a new bullet and add it to the bullet group'''
-        new_bullet = Bullet(self)
-        self.bullets.add(new_bullet)
+        if len(self.bullets) < self.setting.bullets_allowed:
+            new_bullet = Bullet(self)
+            self.bullets.add(new_bullet)
+
+    def update_bullets(self):
+        '''Update postion of bullets and get rid of old bullets'''
+        self.bullets.update()
+
+        # Get rid of  bullets that have disappeared.
+        for bullet in self.bullets.copy():
+            if bullet.rect.bottom <= 0:
+                self.bullets.remove(bullet)
 
 if __name__ == '__main__':
     # Make a game instance, and run the game
