@@ -4,6 +4,7 @@ import pygame
 from setting import Settings
 from ship import Ship
 from bullet import Bullet
+from alien import Alien
 
 class AlienInvasion:
     '''Overall class to manage game assets and behavior'''
@@ -21,6 +22,9 @@ class AlienInvasion:
         self.bg_colour = (self.setting.bg_colour)
         self.ship = Ship(self)
         self.bullets = pygame.sprite.Group()
+        self.aliens = pygame.sprite.Group()
+
+        self._create_alien_fleet()
 
     def run_game(self):
         '''Start the main loop for game'''
@@ -37,6 +41,7 @@ class AlienInvasion:
         # Make the most resently drawn screen visable.
         for bullet in self.bullets.sprites():
             bullet.draw_bullet()
+        self.aliens.draw(self.screen)
         pygame.display.flip()
 
     def _check_events_(self):
@@ -81,6 +86,12 @@ class AlienInvasion:
         for bullet in self.bullets.copy():
             if bullet.rect.bottom <= 0:
                 self.bullets.remove(bullet)
+
+    def _create_alien_fleet(self):
+        '''Create the fleet of aliens'''
+        # Make an Alien
+        alien = Alien(self)
+        self.aliens.add(alien)
 
 if __name__ == '__main__':
     # Make a game instance, and run the game
