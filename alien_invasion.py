@@ -17,6 +17,7 @@ class AlienInvasion:
         self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
         self.setting.screen_width = self.screen.get_rect().width
         self.setting.screen_height = self.screen.get_rect().height
+
         pygame.display.set_caption("Alien Invasion")
         # Set background colour.
         self.bg_colour = (self.setting.bg_colour)
@@ -89,9 +90,35 @@ class AlienInvasion:
 
     def _create_alien_fleet(self):
         '''Create the fleet of aliens'''
-        # Make an Alien
+        # Make an Alien and find the number of aliens in a row
+        # Spacing between each alien is equal to one alien width
         alien = Alien(self)
         self.aliens.add(alien)
+
+        alien_width, alien_height = alien.rect.size
+        available_space_x = self.setting.screen_width - (2 * alien_width)
+        number_aliens_x = available_space_x // (2 * alien_width)
+
+        # Determine the number of rows of aliens that fit on the screen
+        ship_height = self.ship.rect.height
+        available_space_y = (self.setting.screen_height -
+                                (3 * alien_height) - ship_height)
+        number_rows = available_space_y // (2 * alien_height)
+
+        # Create the firest row of aliens.
+        for row_number in range(number_rows):
+            for alien_number in range(number_aliens_x):
+                self.create_alien(alien_number, row_number)
+
+    def create_alien(self, alien_number, row_number):
+        # Create an Alien and place it in the row
+            alien = Alien(self)
+            alien_width,alien_height = alien.rect.size
+            alien_width = alien.rect.width
+            alien.x = alien_width + 2 * alien_width * alien_number
+            alien.rect.x = alien.x
+            alien.rect.y = alien.rect.height + 2 * alien.rect.height * row_number
+            self.aliens.add(alien)
 
 if __name__ == '__main__':
     # Make a game instance, and run the game
