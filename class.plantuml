@@ -1,0 +1,66 @@
+@startuml {} alien_invasion_plantuml
+class AlienInvasion
+{
+  setting
+  screen
+  screen_width
+  screen_height
+  bg_colour
+  ship
+  bullets
+  +run_game()
+  +_update_screen()
+  +_check_events_()
+  +_check_keydown_events(event)
+  +_check_keyup_events(event)
+  +_fire_bullet()
+  +update_bullets()
+}
+class Settings
+{
+  screen_width
+  screen_height
+  bg_colour  
+  ship_speed
+  bullet_speed
+  bullet_width
+  bullet_height
+  bullet_colour
+  bullets_allowed 
+}
+class Ship
+{
+  screen
+  screen_rect
+  image
+  rect
+  midbottom
+  moving_right
+  moving_left
+  settings
+  x
+  +update
+  +blitme
+}
+class Bullet
+{
+  screen
+  settings
+  colour
+  rect
+  bullet_height
+  midtop
+  y
+  +update
+  +draw_bullet
+}
+class Alien
+{
+  screen
+  image
+  rect
+  x
+  y
+}
+
+@enduml
