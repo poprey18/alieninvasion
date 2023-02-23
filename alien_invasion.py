@@ -87,6 +87,9 @@ class AlienInvasion:
             if bullet.rect.bottom <= 0:
                 self.bullets.remove(bullet)
 
+        collisions = pygame.sprite.groupcollide(
+            self.bullets, self.aliens, True, True)
+
     def _create_alien_fleet(self):
         '''Create the fleet of aliens'''
         # Make an Alien and find the number of aliens in a row
