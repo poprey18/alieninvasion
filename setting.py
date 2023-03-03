@@ -6,7 +6,7 @@ class Settings:
         #Screen Settings
         self.screen_width = 1200
         self.screen_height = 800
-        self.bg_colour = (255, 255, 255)
+        self.bg_colour = (0, 0, 0)
         # Ship Speed
         self.ship_speed = 1.5
         self.ship_limit = 3
