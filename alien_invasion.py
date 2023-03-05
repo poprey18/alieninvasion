@@ -31,7 +31,7 @@ class AlienInvasion:
         # Start Alien Invasion in an active state.
         self.game_active = True
         #Make the Play button.
-        self.play_buttom = Button(self, "Play")
+        self.play_button = Button(self, "Play")
 
     def run_game(self):
         '''Start the main loop for game'''
@@ -53,11 +53,11 @@ class AlienInvasion:
         self.aliens.draw(self.screen)
         # Draw the play button if the game is inactive
         if not self.stats.game_active:
-            self.play_buttom.draw_button()
+            self.play_button.draw_button()
         pygame.display.flip()
 
     def _check_events_(self):
-        # Watch for  keyboard and mouse events
+        # Watch for keyboard and mouse events
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
@@ -77,6 +77,8 @@ class AlienInvasion:
             self.ship.moving_left = True
         elif event.key == pygame.K_q:
             sys.exit()
+        elif event.key == pygame.K_SPACE and not self.stats.game_active:
+            self.start_game()
         elif event.key == pygame.K_SPACE:
             self._fire_bullet()
 
@@ -187,6 +189,8 @@ class AlienInvasion:
             sleep(0.5)
         else:
             self.stats.game_active = False
+            # show the mouse cursor.
+            pygame.mouse.set_visible(True)
 
     def _check_aliens_bottom(self):
         '''Check if any aliens have reached the bottom of the screen'''
@@ -198,9 +202,27 @@ class AlienInvasion:
                 break
 
     def _check_play_button(self, mouse_pos):
-        '''Start a new game when the player clicks Play.'''
-        if self.play_buttom.rect.collidepoint(mouse_pos):
-            self.stats.game_active = True
+        '''Checks for play button click.'''
+        button_clicked = self.play_button.rect.collidepoint(mouse_pos)
+        if button_clicked and not self.stats.game_active:
+            self.start_game()
+
+    def start_game(self):
+        '''Start a new game.'''
+        #Reset Statistics.
+        self.stats.reset_stats()
+        self.stats.game_active = True
+
+        # Get rid of any remaining aliens and bullets.
+        self.aliens.empty()
+        self.bullets.empty()
+
+        # Create a new fleet and center te ship
+        self._create_alien_fleet()
+        self.ship.center_ship()
+
+        # Hide the mouse cursor.
+        pygame.mouse.set_visible(False)
 
 if __name__ == '__main__':
     # Make a game instance, and run the game
