@@ -7,6 +7,7 @@ from ship import Ship
 from bullet import Bullet
 from alien import Alien
 from game_stat import GameStats
+from scoreboard import Scoreboard
 from button import Button
 
 class AlienInvasion:
@@ -20,8 +21,9 @@ class AlienInvasion:
         self.screen = pygame.display.set_mode((self.setting.screen_width,
             self.setting.screen_height))
         pygame.display.set_caption("Alien Invasion")
-        #Create an instance to store game statistics
+        # Create an instance to store game statistics, and create a scoreboard
         self.stats = GameStats(self)
+        self.sb = Scoreboard(self)
         # Set background colour.
         self.bg_colour = self.setting.bg_colour
         self.ship = Ship(self)
@@ -30,7 +32,7 @@ class AlienInvasion:
         self._create_alien_fleet()
         # Start Alien Invasion in an active state.
         self.game_active = True
-        #Make the Play button.
+        # Make the Play button.
         self.play_button = Button(self, "Play")
 
     def run_game(self):
@@ -51,6 +53,10 @@ class AlienInvasion:
         for bullet in self.bullets.sprites():
             bullet.draw_bullet()
         self.aliens.draw(self.screen)
+
+        # Draw the score information.
+        self.sb.show_score()
+
         # Draw the play button if the game is inactive
         if not self.stats.game_active:
             self.play_button.draw_button()
@@ -106,13 +112,20 @@ class AlienInvasion:
         self._check_bullet_alien_collision()
 
     def _check_bullet_alien_collision(self):
-        pygame.sprite.groupcollide(
-            self.bullets, self.aliens, False, True)
+        collisions = pygame.sprite.groupcollide(
+                 self.bullets, self.aliens, False, True)
+
+        if collisions:
+            for aliens in collisions.values():
+                self.stats.score += self.setting.alien_points * len(aliens)
+            self.sb.prep_score()
+            self.sb.check_high_score()
 
         if not self.aliens:
         # Destroy Existing Bullets and create new fleet
             self.bullets.empty()
             self._create_alien_fleet()
+            self.setting.increase_speed()
 
     def _create_alien_fleet(self):
         '''Create the fleet of aliens'''
