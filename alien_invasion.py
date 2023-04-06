@@ -5,7 +5,7 @@ import pygame
 from setting import Settings
 from ship import Ship
 from bullet import Bullet
-from alien import Alien
+from alien import Alien, Alien_L2
 from game_stat import GameStats
 from scoreboard import Scoreboard
 from button import Button
@@ -113,9 +113,9 @@ class AlienInvasion:
 
     def _check_bullet_alien_collision(self):
         collisions = pygame.sprite.groupcollide(
-                 self.bullets, self.aliens, False, True)
+                 self.bullets, self.aliens, True, False)
 
-        if collisions:
+        if collisions and self._check_alien_health(collisions):
             for aliens in collisions.values():
                 self.stats.score += self.setting.alien_points * len(aliens)
             self.sb.prep_score()
@@ -131,11 +131,19 @@ class AlienInvasion:
             self.stats.level += 1
             self.sb.prep_level()
 
+    def _check_alien_health(self, collisions):
+        for collision in collisions.values():
+            for sprite in collision:
+                sprite.health -= 1
+            if sprite.health == 0:
+                sprite.kill()
+                return True
+
     def _create_alien_fleet(self):
         '''Create the fleet of aliens'''
         # Make an Alien and find the number of aliens in a row
         # Spacing between each alien is equal to one alien width
-        alien = Alien(self)
+        alien = Alien_L2(self)
         self.aliens.add(alien)
 
         alien_width, alien_height = alien.rect.size
@@ -155,7 +163,7 @@ class AlienInvasion:
 
     def create_alien(self, alien_number, row_number):
         '''Create an Alien and place it in the row'''
-        alien = Alien(self)
+        alien = Alien_L2(self)
         alien_width, alien_height = alien.rect.size
         alien_width = alien.rect.width
         alien.x = alien_width + 2 * alien_width * alien_number
@@ -225,7 +233,7 @@ class AlienInvasion:
         if button_clicked and not self.stats.game_active:
             self.sb.prep_score()
             self.sb.prep_level()
-            self.sb.prep_ship()
+            self.sb.prep_ships()
             self.start_game()
 
     def start_game(self):

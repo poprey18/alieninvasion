@@ -1,5 +1,5 @@
 import pygame
-from pygame.sprite import Sprite 
+from pygame.sprite import Sprite
 
 class Alien(Sprite):
     '''A class the represent a single alien in the fleet'''
@@ -7,6 +7,9 @@ class Alien(Sprite):
         super().__init__()
         self.screen = ai_game.screen
         self.settings = ai_game.setting
+
+        #Alien Settings
+        self.health = 1
 
         #Load the alien image and set its rect attribute
         self.image = pygame.image.load('images/alien.bmp')
@@ -16,7 +19,7 @@ class Alien(Sprite):
         self.rect.x = self.rect.width
         self.rect.y = self.rect.height
 
-        # Store the aliens newar the top left of the screen
+        # Store the aliens near the top left of the screen
         self.x = float(self.rect.x)
 
     def update(self):
@@ -30,3 +33,10 @@ class Alien(Sprite):
         screen_rect = self.screen.get_rect()
         if self.rect.right >= screen_rect.right or self.rect.left <= 0:
             return True
+
+class Alien_L2(Alien):
+    '''A class the represent a stronger alien in the fleet'''
+    def __init__(self, ai_game):
+        super().__init__(ai_game)
+        self.health = 2
+        self.image = pygame.image.load('images/red_alien.bmp')
